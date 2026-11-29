@@ -1984,5 +1984,265 @@
       "description": "Summarize log severity counts and preserve malformed source line numbers."
     },
     "addedOn": "2026-11-25"
+  },
+  {
+    "slug": "gastroflow",
+    "title": "GastroFlow",
+    "shortSummary": "Table QR ordering with live kitchen tickets, staff roles and guest order tracking.",
+    "problem": "Guests and restaurant staff need one shared order state from the table menu through preparation and table service.",
+    "architecture": "One Node process serves Next.js pages, API handlers and Socket.IO. Prisma persists restaurant data in PostgreSQL. Staff use hashed cookie sessions and guests receive per-order tracking tokens.",
+    "decisions": [
+      "Use serializable checkout transactions and a unique table/request key to make retries return the same order.",
+      "Validate staff transitions against the previous order state and refetch authoritative data after socket signals or reconnect."
+    ],
+    "highlights": [
+      "Open a manager-generated table QR link and submit a mobile guest order.",
+      "Start preparation and mark the ticket ready from the kitchen view.",
+      "Follow the live guest status and mark the order served from the waiter workspace."
+    ],
+    "outcome": "Nine unit tests and the full browser ordering test passed against an isolated seeded PostgreSQL database. The browser test covered role access, stale prices, replayed checkout, kitchen and waiter transitions, and guest reconnect. Fresh captures show a separate real demo order.",
+    "constraints": [
+      "The initial release covers one restaurant, guest ordering, tables, availability and kitchen/service workflows.",
+      "Payments, fiscal invoicing, ingredient management, reservations, localization and PWA rollout are later phases.",
+      "Hosted service and Raspberry Pi deployment remain unverified."
+    ],
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Socket.IO"
+    ],
+    "categories": [
+      "Web"
+    ],
+    "repositoryUrl": "https://github.com/luigi043/gastroflow",
+    "demoSetup": "cd gastroflow\n# Configure a local .env using .env.example.\ndocker compose up -d --wait\nnpm ci\nnpm run generate\nnpm run migrate\nnpm run seed\nnpm run dev",
+    "id": "gastroflow",
+    "addedOn": "2026-11-29",
+    "featured": false,
+    "public": true,
+    "repositoryAccess": "unavailable",
+    "status": "Verified local workflow",
+    "screenshot": "assets/projects/gastroflow.webp",
+    "screenshotAlt": "Live kitchen ticket after a guest submits an order",
+    "width": 1440,
+    "height": 1000,
+    "gallery": [
+      {
+        "src": "assets/projects/gastroflow-1.webp",
+        "alt": "Mobile guest tracking with a ready order",
+        "width": 390,
+        "height": 1000
+      },
+      {
+        "src": "assets/projects/gastroflow-2.webp",
+        "alt": "Mobile table menu from the running GastroFlow demo",
+        "width": 390,
+        "height": 1032
+      }
+    ],
+    "evidence": [
+      "Reviewed source README, implementation configuration and project documentation. Fresh screenshots and the checks stated above were produced on 29 November 2026."
+    ],
+    "visualization": {
+      "kind": "runtime-screenshot",
+      "label": "Runtime screenshot",
+      "description": "Live kitchen ticket after a guest submits an order"
+    },
+    "seo": {
+      "title": "GastroFlow Case Study | Luiz Fehlberg",
+      "description": "Table QR ordering with live kitchen tickets, staff roles and guest order tracking."
+    }
+  },
+  {
+    "slug": "friday-ai-station",
+    "title": "Friday AI Station",
+    "shortSummary": "A local station dashboard for sample conversation, simulated controls and persistent reminders.",
+    "problem": "A personal station needs a clear touchscreen interface and explicit boundaries between conversation, local controls and physical integrations.",
+    "architecture": "FastAPI serves a built React and TypeScript dashboard, an HTTP API and status WebSocket. The demo injects deterministic conversation and simulated control adapters. SQLite persists reminders with UTC due times.",
+    "decisions": [
+      "Keep chat and recognized speech separate from structured, allowlisted control actions.",
+      "Require explicit configuration and authorization for real adapters while leaving each demo adapter independently simulated."
+    ],
+    "highlights": [
+      "Send a station-check message and inspect the deterministic reply.",
+      "Try a simulated desktop preset and switch the simulated desk lamp.",
+      "Review the reminder interface and media fixtures in the tablet-width dashboard."
+    ],
+    "outcome": "Six backend tests passed. Browser verification exercised a typed station reply, a simulated desktop preset and confirmed lamp control using a temporary reminder database.",
+    "constraints": [
+      "Conversation responses and camera recognition fixtures are deterministic simulations.",
+      "Physical camera capture needs a future adapter. Live microphone transcription, MQTT, the paired computer receiver and physical display/audio were not verified in this refresh.",
+      "Reminder notifications are displayed inside the running dashboard. A hosted or physical station deployment is pending."
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "SQLite",
+      "Python"
+    ],
+    "categories": [
+      "Web",
+      "AI"
+    ],
+    "repositoryUrl": "https://github.com/luigi043/friday-ai-station",
+    "demoSetup": "cd friday-ai-station\nnpm ci\nnpm run build\nuv sync --locked --python 3.13\nuv run --no-sync uvicorn station.app:app --host 127.0.0.1 --port 8765",
+    "id": "friday-ai-station",
+    "addedOn": "2026-11-29",
+    "featured": false,
+    "public": true,
+    "repositoryAccess": "unavailable",
+    "status": "Verified simulated workflow",
+    "screenshot": "assets/projects/friday-ai-station.webp",
+    "screenshotAlt": "Friday replying to a sample message with simulated lamp control confirmed",
+    "width": 1440,
+    "height": 1425,
+    "gallery": [
+      {
+        "src": "assets/projects/friday-ai-station-1.webp",
+        "alt": "Friday station at a tablet-width browser viewport",
+        "width": 800,
+        "height": 1420
+      }
+    ],
+    "evidence": [
+      "Reviewed source README, implementation configuration and project documentation. Fresh screenshots and the checks stated above were produced on 29 November 2026."
+    ],
+    "visualization": {
+      "kind": "runtime-screenshot",
+      "label": "Runtime screenshot",
+      "description": "Friday replying to a sample message with simulated lamp control confirmed"
+    },
+    "seo": {
+      "title": "Friday AI Station Case Study | Luiz Fehlberg",
+      "description": "A local station dashboard for sample conversation, simulated controls and persistent reminders."
+    }
+  },
+  {
+    "slug": "network-security-monitor",
+    "title": "Network Security Monitor",
+    "shortSummary": "Explore simulated device observations, independent connectivity checks, outage recovery and notifications.",
+    "problem": "A home-network overview needs to distinguish individual check failures, stale observations and recovered outages.",
+    "architecture": "Flask serves a local dashboard backed by SQLite. Device observations, connectivity episodes and aggregate DNS counters are stored separately. The demo seeds simulated data; optional collectors require explicit live configuration.",
+    "decisions": [
+      "Track LAN, internet and DNS checks independently and record outage/recovery episodes.",
+      "Deduplicate device alerts and retain observation timestamps so stale data remains distinguishable from current observations."
+    ],
+    "highlights": [
+      "Simulate an internet outage while the LAN and DNS checks remain reachable.",
+      "Restore the simulated connection and inspect the availability history.",
+      "Review recovery and unfamiliar-device notifications on the narrow-screen view."
+    ],
+    "outcome": "Eight fixture-based tests passed. Browser capture verified an isolated simulated outage and recovery, followed by the availability and notification views. No live network discovery or external integrations were run.",
+    "constraints": [
+      "All captured observations are simulated. Live discovery, physical endpoint probes, Pi-hole and webhook delivery need separate configured verification.",
+      "Report windows use stored samples, so collection gaps affect outage estimates and percentages.",
+      "The dashboard is local and source/public hosting access remains pending."
+    ],
+    "stack": [
+      "Python",
+      "Flask",
+      "SQLite",
+      "Waitress"
+    ],
+    "categories": [
+      "Web"
+    ],
+    "repositoryUrl": "https://github.com/luigi043/network-security-monitor",
+    "demoSetup": "cd network-security-monitor\npython -m venv .venv\n# Activate the environment using the instructions for your operating system.\npython -m pip install -r requirements.txt\npython -m monitor",
+    "id": "network-security-monitor",
+    "addedOn": "2026-11-29",
+    "featured": false,
+    "public": true,
+    "repositoryAccess": "unavailable",
+    "status": "Verified simulated workflow",
+    "screenshot": "assets/projects/network-security-monitor.webp",
+    "screenshotAlt": "Simulated connectivity availability after an outage and recovery",
+    "width": 1440,
+    "height": 1036,
+    "gallery": [
+      {
+        "src": "assets/projects/network-security-monitor-1.webp",
+        "alt": "Network-monitor recovery notifications on a mobile browser",
+        "width": 390,
+        "height": 1728
+      }
+    ],
+    "evidence": [
+      "Reviewed source README, implementation configuration and project documentation. Fresh screenshots and the checks stated above were produced on 29 November 2026."
+    ],
+    "visualization": {
+      "kind": "runtime-screenshot",
+      "label": "Runtime screenshot",
+      "description": "Simulated connectivity availability after an outage and recovery"
+    },
+    "seo": {
+      "title": "Network Security Monitor Case Study | Luiz Fehlberg",
+      "description": "Explore simulated device observations, independent connectivity checks, outage recovery and notifications."
+    }
+  },
+  {
+    "slug": "stream-control-deck",
+    "title": "Stream Control Deck",
+    "shortSummary": "Switch scenes and confirm recording and microphone state in a local OBS control workspace.",
+    "problem": "A streamer needs controls that reflect confirmed OBS state and pause safely when telemetry is stale or disconnected.",
+    "architecture": "React and TypeScript render a virtual deck connected to a loopback Node service. The service uses a mock OBS adapter for the demo and supports a separately configured authenticated OBS WebSocket connection.",
+    "decisions": [
+      "Reconcile recording, mute and scene actions against fresh snapshots before accepting another transition.",
+      "Keep credentials in the Node service and use explicit same-origin loopback request checks."
+    ],
+    "highlights": [
+      "Start simulated recording, mute the simulated microphone and confirm the displayed state.",
+      "Change the program scene to Just Chatting and wait for confirmation.",
+      "Inspect the tablet-width deck, sound controls and connection setup."
+    ],
+    "outcome": "Three mock-adapter tests passed, covering confirmed transitions, stale/disconnected recovery and recording acknowledgment. Browser capture confirmed recording, mute and a completed program-scene change using the mock adapter.",
+    "constraints": [
+      "The captures use simulated OBS scenes and telemetry. Real OBS connection and audio routing were not verified in this update.",
+      "A physical tablet needs its own authenticated connection and audio path to the OBS host.",
+      "Twitch integration and lighting controls are planned phases."
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "OBS WebSocket"
+    ],
+    "categories": [
+      "Web"
+    ],
+    "demoSetup": "cd stream-control-deck\nnpm ci\nnpm run demo\n# Open http://127.0.0.1:4387",
+    "id": "stream-control-deck",
+    "addedOn": "2026-11-29",
+    "featured": false,
+    "public": true,
+    "repositoryAccess": "unavailable",
+    "status": "Verified simulated workflow",
+    "screenshot": "assets/projects/stream-control-deck.webp",
+    "screenshotAlt": "Mock OBS deck with confirmed recording, mute and Just Chatting scene",
+    "width": 1440,
+    "height": 1000,
+    "gallery": [
+      {
+        "src": "assets/projects/stream-control-deck-1.webp",
+        "alt": "Stream Control Deck at a tablet-width browser viewport",
+        "width": 800,
+        "height": 634
+      }
+    ],
+    "evidence": [
+      "Reviewed source README, implementation configuration and project documentation. Fresh screenshots and the checks stated above were produced on 29 November 2026."
+    ],
+    "visualization": {
+      "kind": "runtime-screenshot",
+      "label": "Runtime screenshot",
+      "description": "Mock OBS deck with confirmed recording, mute and Just Chatting scene"
+    },
+    "seo": {
+      "title": "Stream Control Deck Case Study | Luiz Fehlberg",
+      "description": "Switch scenes and confirm recording and microphone state in a local OBS control workspace."
+    }
   }
 ]

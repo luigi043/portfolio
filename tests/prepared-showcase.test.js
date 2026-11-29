@@ -7,7 +7,7 @@ const records = require('../assets/projects/catalogue.json').filter(project => !
 const html = fs.readFileSync('index.html', 'utf8').replace(/<!--[\s\S]*?-->/g, '');
 
 test('prepared projects have local captures, unique cards and portable case-study routes', () => {
-    assert.equal(records.length, 31);
+    assert.equal(records.length, 35);
     assert.equal(records.filter(p => p.featured).length, 6);
     const repositoryUrls = records.map(project => project.repositoryUrl).filter(Boolean);
     assert.equal(new Set(repositoryUrls).size, repositoryUrls.length);
@@ -44,7 +44,7 @@ test('the HTML portfolio has eleven Android cards with local images and valid de
 test('the project library links every reviewed case study once', () => {
     const library = fs.readFileSync('projects/index.html', 'utf8');
     const projects = [...records, ...android];
-    assert.equal(new Set(projects.map(project => project.slug)).size, 42);
+    assert.equal(new Set(projects.map(project => project.slug)).size, 46);
     for (const project of projects) {
         assert.equal(library.split('data-library-project="' + project.slug + '"').length - 1, 1);
         assert.ok(library.includes('href="' + project.slug + '.html"'));

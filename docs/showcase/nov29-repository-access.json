@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "mode": "anonymous visitor requests",
+  "results": [
+    {
+      "slug": "gastroflow",
+      "url": "https://github.com/luigi043/gastroflow",
+      "status": 404
+    },
+    {
+      "slug": "friday-ai-station",
+      "url": "https://github.com/luigi043/friday-ai-station",
+      "status": 404
+    },
+    {
+      "slug": "network-security-monitor",
+      "url": "https://github.com/luigi043/network-security-monitor",
+      "status": 404
+    },
+    {
+      "slug": "stream-control-deck",
+      "url": null,
+      "reason": "No configured Git remote found in the source checkout."
+    }
+  ]
+}

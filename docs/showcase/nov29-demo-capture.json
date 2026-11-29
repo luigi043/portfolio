@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "friday-ai-station",
+    "workflow": "Deterministic station reply, simulated desktop preset and simulated lamp control",
+    "body": "onnected LOCAL DEMO\nSTATION DASHBOARD\nHey, I’m Friday.\n\nYour assistant for this desk and the devices around it.\n\nConversation\n\nYou Give me a station check.\n\nFriday The local demo conversation provider is ready.\n\nWhat can you do?\nGive me a station check.\nSend\nReminders\n\nLocal time · Europe/Lisbon\n\nSet reminder\n\nNo upcoming reminders.\n\nNotifications\n\nNo notifications.\n\nStation status\n\nReady for local input\n\nDETERMINISTIC CONVERSATION\nVoice & camera\n\nIdle · Microphone off in demo\n\nSimulate voice\nSIMULATED RECOGNITION · CAMERA OFF\nDesk image\nShelf image\nRecognize objects\n\nNo recognition result yet.\n\nControls\n\nComputer · Simulated\n\nFocus session\nBreak time\n\nSmart home · Simulated\n\nDesk Lamp · On\nTurn off\nAmbient Light · Off\nTurn on\n\nConfirmed on"
+  },
+  {
+    "slug": "network-security-monitor",
+    "workflow": "Isolated simulated internet outage and recovery, availability and notification views",
+    "body": "Network Security Monitor\nSimulated data\nOverview\nDevices\nAvailability\nNotifications\nReports\nNotifications\nInternet TCP recovered\n\nObserved outage lasted 2 seconds · 2026-11-29 00:55:25 UTC\n\nAcknowledge\nInternet TCP unavailable\n\nProbe failed · 2026-11-29 00:55:23 UTC\n\nAcknowledge\nUnfamiliar device\n\n192.0.2.42 · 2026-11-29 00:50:17 UTC\n\nAcknowledge\nDNS resolution recovered\n\nObserved outage lasted 1800 seconds · 2026-11-28 12:20:17 UTC\n\nAcknowledge\nDNS resolution unavailable\n\nProbe failed · 2026-11-28 11:50:17 UTC\n\nAcknowledge\nInternet TCP recovered\n\nObserved outage lasted 3600 seconds · 2026-11-28 06:50:17 UTC\n\nAcknowledge\nInternet TCP unavailable\n\nProbe failed · 2026-11-28 05:50:17 UTC\n\nAckno"
+  },
+  {
+    "slug": "stream-control-deck",
+    "workflow": "Mock OBS recording and mute confirmation with a scene change",
+    "body": "▥\nStream Control Deck\nConnected\nOBS setup\nPRODUCTION CONTROL\nControl room\nDemo workspace\nProgram\nJust Chatting\nRecording\nRecording\n00:01:22\nMicrophone\nMuted\nVirtual deck\nLayout\n15 keys\n32 keys\n■\nStop recording\n◉\nUnmute\n♫\nChime\n↘\nBass drop\n✦\nFanfare\n◆\nClick\n◔\nStarting Soon\n✥\nGameplay\n◈\nJust Chatting\n◫\nBe Right Back\n◌\nEnding\nScenes, audio routing and statistics"
+  },
+  {
+    "slug": "gastroflow",
+    "workflow": "Manager table QR, mobile guest checkout, live kitchen preparation and ready-order tracking; isolated disposable PostgreSQL database"
+  }
+]

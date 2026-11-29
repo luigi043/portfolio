@@ -46,11 +46,15 @@ For local review, use node scripts/preview-static.cjs on port 5185. Run npm run 
 
 ## All Projects
 
-The homepage links to projects/index.html, a searchable collection of 42 case studies. It includes the six featured projects, eleven Android projects and additional browser applications and Python tools. The featured selection remains focused, while the older homepage project markup stays in comments.
+The homepage links to projects/index.html, a searchable collection of 46 case studies. It includes the six featured projects, eleven Android projects and additional browser applications and Python tools. The featured selection remains focused, while the older homepage project markup stays in comments.
 
 The November 25 additions are Car OS Dashboard, ConfigCraft, Local-First DB Engine, Aurora Tactical, GTA RP Workshop Management, Meccanico della Velocità, Harbor Desk, Fleetline, CSV Cleaner, File Inventory and Log Analyzer. Ten existing galleries were refreshed from project-2026. The Python examples were executed and their five tests passed. Other application checks are attributed to the source documentation rather than presented as rerun checks.
 
 Project cards now use plain technology text and aligned case-study links, with screenshot previews on the featured cards. Search and project-type filters work on the All Projects page.
+
+## November 29 project update
+
+GastroFlow, Friday AI Station, Network Security Monitor and Stream Control Deck were added using new runtime captures. GastroFlow was exercised with a disposable seeded PostgreSQL database. Friday, network observations and OBS controls were captured in their explicitly simulated modes. The update passed 26 application unit tests and one full restaurant-ordering browser test, with hardware and hosted-demo limits documented in each case study.
 
 ## Structure
 
