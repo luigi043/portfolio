@@ -4555,3 +4555,18 @@ html.has-motion:not(.prefers-reduced-motion) .meta-item:not(.is-in) {
 .skill-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:2rem 0}.skill-levels article{padding:1.5rem;border:1px solid #49566a;border-radius:12px;background:#131b27}.skill-levels p{line-height:1.7}@media(max-width:700px){.skill-levels{grid-template-columns:1fr}}
 
 .job-summary{padding:1.4rem;border:1px solid #49566a;border-radius:12px;background:#131b27}.job-summary p{line-height:1.6;margin:.6rem 0}.job-summary h3{margin:.5rem 0}
+
+.skill-group-content{padding:1.5rem;line-height:1.8}.skill-group-content p{margin-bottom:1rem}.language-switcher label{font-size:0}.language-switcher{padding:0}.nav-cta{display:flex;align-items:center;gap:.65rem}@media(max-width:768px){.language-switcher select{max-width:95px;font-size:.75rem}.nav-cta{gap:.35rem}}
+
+/* Shared action controls and responsive section rhythm. */
+:root{--action-height:46px;--action-radius:12px}
+.hero-actions .btn,.resume-btn,.compact-cta,.case-study-link,.prepared-actions .btn,.project-library-link,.contact-form button[type="submit"]{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:var(--action-height);padding:.75rem 1.2rem;border-radius:var(--action-radius);font:inherit;font-weight:600;line-height:1.25;text-decoration:none;transition:background-color .18s ease,transform .18s ease,border-color .18s ease}
+.hero-actions .btn:hover,.resume-btn:hover,.compact-cta:hover,.case-study-link:hover{transform:translateY(-2px)}
+.skill-nav-btn,.compact-chip{min-height:42px;padding:.65rem 1rem;border-radius:var(--action-radius);font:inherit;font-weight:600}
+:is(a,button,select):focus-visible{outline:2px solid #82c5ff;outline-offset:4px}
+#skills .skills-grid{align-items:stretch}#skills .skill-category-card{height:auto;min-width:0}#skills .skill-group-content{padding:1rem 0 0}
+#summer-jobs .jobs-grid{align-items:start}
+section>.container>.section-header{margin-bottom:2rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+@media(max-width:768px){.hero-actions .btn{flex:1 1 145px}.nav-cta{display:flex!important}.nav-cta .resume-btn{display:none}.nav-cta select{max-width:100px}.nav-container{gap:.5rem}}
+@media(prefers-reduced-motion:reduce){.hero-actions .btn,.resume-btn,.compact-cta,.case-study-link{transition:none;transform:none!important}}
