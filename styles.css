@@ -4549,3 +4549,9 @@ html.has-motion:not(.prefers-reduced-motion) .meta-item:not(.is-in) {
     transition: none !important;
   }
 }
+
+.language-switcher{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--text-primary);padding:.5rem}.language-switcher select{font:inherit;background:#131b27;color:#fff;border:1px solid #718096;border-radius:6px;padding:.5rem}.language-switcher select:focus-visible{outline:2px solid #58a6ff;outline-offset:3px}
+
+.skill-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:2rem 0}.skill-levels article{padding:1.5rem;border:1px solid #49566a;border-radius:12px;background:#131b27}.skill-levels p{line-height:1.7}@media(max-width:700px){.skill-levels{grid-template-columns:1fr}}
+
+.job-summary{padding:1.4rem;border:1px solid #49566a;border-radius:12px;background:#131b27}.job-summary p{line-height:1.6;margin:.6rem 0}.job-summary h3{margin:.5rem 0}
