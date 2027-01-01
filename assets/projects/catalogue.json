@@ -2244,5 +2244,117 @@
       "title": "Stream Control Deck Case Study | Luiz Fehlberg",
       "description": "Switch scenes and confirm recording and microphone state in a local OBS control workspace."
     }
+  },
+  {
+    "slug": "wallscout",
+    "title": "Wallscout",
+    "shortSummary": "A street-art discovery app with a native map, community confirmations and art lifecycle tracking.",
+    "problem": "Street-art visitors need to find nearby pieces and know whether a work is still visible, fading or painted over.",
+    "architecture": "React Native and Expo Router provide the mobile interface. MapLibre renders the native map. Supabase supplies sessions, photo storage and realtime updates, while PostgreSQL/PostGIS handles spatial queries and row-level access policies.",
+    "decisions": [
+      "Use PostGIS viewport queries instead of loading every piece into the client, reducing the map payload while adding database-specific query logic.",
+      "Keep the walking planner local and order stops by straight-line distance. This avoids a routing dependency, but the line does not follow pedestrian streets."
+    ],
+    "highlights": [
+      "Browse the map and filter by art type or lifecycle state.",
+      "Open piece details and contribute a confirmation or painted-over vote.",
+      "Document a piece with a photo and location, then manage saved places or a planned walk."
+    ],
+    "outcome": "The source README records local HTTP checks for guest signup, account upgrade, export, deletion, photo upload and piece creation. It also records database lifecycle checks and an ARM64 development build opening on a Galaxy A50. The supplied Android user guide contains screenshots of 11 screens and workflows.",
+    "evidence": [
+      "Reviewed the source README verification checklist and illustrated Android user guide.",
+      "The map image was extracted from the supplied user guide. No new device or backend test was run for this portfolio update."
+    ],
+    "constraints": [
+      "The complete Maestro flow, iOS compilation and physical-device offline replay remain unverified.",
+      "Remote push needs production credentials and device verification. Performance with 500 markers is unmeasured.",
+      "Public source access and a hosted interactive demo are pending."
+    ],
+    "stack": [
+      "React Native",
+      "TypeScript",
+      "Expo",
+      "MapLibre",
+      "Supabase",
+      "PostgreSQL",
+      "PostGIS"
+    ],
+    "categories": [
+      "Mobile"
+    ],
+    "repositoryUrl": "https://github.com/luigi043/wallscout",
+    "screenshotAlt": "Wallscout map and discovery controls in the supplied Galaxy A50 user guide",
+    "captureCaption": "Galaxy A50 map capture from the supplied Android user guide; the project uses fictional development fixtures.",
+    "featured": false,
+    "public": true,
+    "caseStudy": true,
+    "repositoryAccess": "unavailable",
+    "status": "Documented local prototype; public demo pending",
+    "screenshot": "assets/projects/wallscout.webp",
+    "width": 720,
+    "height": 1560,
+    "addedOn": "2026-12-02",
+    "seo": {
+      "title": "Wallscout Case Study | Luiz Fehlberg",
+      "description": "A street-art discovery app with a native map, community confirmations and art lifecycle tracking."
+    },
+    "kindLabel": "Mobile application"
+  },
+  {
+    "slug": "rota",
+    "title": "Rota",
+    "shortSummary": "A Portugal-focused navigation PWA with route alternatives, map controls and simulated GPS guidance.",
+    "problem": "Drivers need readable route previews and dependable guidance. Rota explores these workflows with Portugal-focused search and mapping.",
+    "architecture": "React and TypeScript power a MapLibre PWA, with Capacitor platform packages. A Spring Boot API integrates routing and search. The local infrastructure uses PostgreSQL/PostGIS, Redis, Valhalla and a tile pipeline.",
+    "decisions": [
+      "Run Portugal search through the local API and require explicit submission for world search. This limits routine external search requests, but submitted world searches still go to an external provider.",
+      "Pause live instructions when GPS accuracy is insufficient. This favors cautious guidance over continuing with an unreliable position."
+    ],
+    "highlights": [
+      "Search for a destination and compare route alternatives.",
+      "Select a route, inspect distance and toll information, and start or cancel navigation.",
+      "Adjust map controls and exercise navigation with simulated GPS positions and speed alerts."
+    ],
+    "outcome": "The phase tracker records 51 web tests, 14 API tests and a local web build passing at source revision 96e2a97. Galaxy A50 records cover route selection, simulated guidance and map settings. These are existing local records, not a new test run.",
+    "evidence": [
+      "Reviewed docs/PHASES.md and its milestone and limitation tables.",
+      "The route preview image comes from the supplied Galaxy A50 capture folder. Hosted CI and real driving validation remain unverified."
+    ],
+    "constraints": [
+      "Comfort scoring and reranking are incomplete; the ETA range and speech output remain planned.",
+      "Consent-based real road recordings and validation are pending.",
+      "Public source access and a hosted interactive demo are pending."
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "MapLibre",
+      "Spring Boot",
+      "PostgreSQL",
+      "PostGIS",
+      "Redis",
+      "Valhalla"
+    ],
+    "categories": [
+      "Web",
+      "Mobile"
+    ],
+    "repositoryUrl": "https://github.com/luigi043/better-gps",
+    "screenshotAlt": "Rota route preview to Norteshopping from the supplied Galaxy A50 capture",
+    "captureCaption": "Supplied Galaxy A50 route-preview capture from the documented simulated navigation checks.",
+    "featured": false,
+    "public": true,
+    "caseStudy": true,
+    "repositoryAccess": "unavailable",
+    "status": "Documented local prototype; public demo pending",
+    "screenshot": "assets/projects/rota.webp",
+    "width": 720,
+    "height": 1560,
+    "addedOn": "2026-12-02",
+    "seo": {
+      "title": "Rota Case Study | Luiz Fehlberg",
+      "description": "A Portugal-focused navigation PWA with route alternatives, map controls and simulated GPS guidance."
+    },
+    "kindLabel": "Navigation PWA"
   }
 ]
