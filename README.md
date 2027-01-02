@@ -44,6 +44,10 @@ The catalogues are assets/projects/catalogue.json and assets/projects/android.js
 For local review, use node scripts/preview-static.cjs on port 5185. Run npm run check at the repository root.
 
 
+## Translations
+
+The homepage is fully translated into European Portuguese in js/translations-pt.js, keyed by the English text. The checks fail when homepage text has no Portuguese entry. Spanish, French and German cover the main headings only. The project library and case studies are in English.
+
 ## All Projects
 
 The homepage links to projects/index.html, a searchable collection of 48 case studies. It includes the six featured projects, eleven Android projects and additional browser applications and Python tools. Retired homepage markup lives in the Git history rather than in comments.

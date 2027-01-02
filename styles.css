@@ -4099,7 +4099,7 @@ textarea:focus-visible {
 }
 
 /* 768px */
-@media (max-width: 768px) {
+@media (max-width: 1180px) {
   .hamburger {
     display: flex;
   }
@@ -4130,9 +4130,9 @@ textarea:focus-visible {
     opacity: 1;
     visibility: visible;
   }
+}
 
-  .nav-cta { display: none; }
-
+@media (max-width: 768px) {
   .hero { padding: 6rem 0 3rem; }
   .hero-container { padding: 0 1.5rem; }
   .name { font-size: 3rem; }
@@ -4509,10 +4509,10 @@ html.has-motion:not(.prefers-reduced-motion) .meta-item:not(.is-in) {
   transition-delay: var(--motion-item-delay, 0ms);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1180px) {
   .nav-menu {
-    top: 4.75rem;
-    max-height: calc(100dvh - 4.75rem);
+    top: 100%;
+    max-height: calc(100dvh - 7rem);
     overflow-y: auto;
     transform: translate3d(0, -1rem, 0);
     transition:
@@ -4570,3 +4570,7 @@ section>.container>.section-header{margin-bottom:2rem}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
 @media(max-width:768px){.hero-actions .btn{flex:1 1 145px}.nav-cta{display:flex!important}.nav-cta .resume-btn{display:none}.nav-cta select{max-width:100px}.nav-container{gap:.5rem}}
 @media(prefers-reduced-motion:reduce){.hero-actions .btn,.resume-btn,.compact-cta,.case-study-link{transition:none;transform:none!important}}
+/* Translated labels are longer, so the menu tightens before it collapses at 1180px. */
+.logo,.nav-menu a{white-space:nowrap}
+@media(min-width:1181px) and (max-width:1365px){.nav{padding:0 1.25rem;gap:.75rem}.nav-menu{gap:0}.nav-menu a{padding:.4rem .6rem}}
+@media(max-width:1180px){.nav{gap:1rem}.nav-cta{margin-left:auto}}
