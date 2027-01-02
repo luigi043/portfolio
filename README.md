@@ -33,20 +33,24 @@ I'm Luiz Fehlberg, a developer based in Portugal with a Bachelor's in Computer E
 - FiveM CAD/MDT covers simulated dispatch and citizen-record workflows.
 - Smart Gym Transformation App covers dated workouts, weight trends and account API scope.
 
-The homepage shows these six projects followed by the existing eleven-project Android showcase. Older homepage project code is commented out for future use. Existing case-study routes and source records are retained.
+The homepage shows these six projects followed by the existing eleven-project Android showcase. Existing case-study routes and source records are retained.
 
 Each selected case study contains real local screenshots, a walkthrough, two engineering decisions, the project lead role confirmed by the owner, setup commands, recorded checks and limits. The BMW case study has separate Controls, Dashboard and Digital Cluster sections.
 
 Anonymous GitHub requests returned 404 for the six featured repositories and the two additional BMW repositories on 19 November 2026. Their public repository buttons are withheld. Hosted demos remain pending. The screenshots and local setup instructions support review of the prepared work.
 
-The catalogues are assets/projects/catalogue.json and assets/projects/android.json. Run node scripts/prepare-showcase.cjs to rebuild cards and case studies. The generator retains commented additional project cards.
+The catalogues are assets/projects/catalogue.json and assets/projects/android.json. Run node scripts/prepare-showcase.cjs to rebuild cards and case studies.
 
 For local review, use node scripts/preview-static.cjs on port 5185. Run npm run check at the repository root.
 
 
+## Translations
+
+The homepage is fully translated into European Portuguese in js/translations-pt.js, keyed by the English text. The checks fail when homepage text has no Portuguese entry. Spanish, French and German cover the main headings only. The project library and case studies are in English.
+
 ## All Projects
 
-The homepage links to projects/index.html, a searchable collection of 46 case studies. It includes the six featured projects, eleven Android projects and additional browser applications and Python tools. The featured selection remains focused, while the older homepage project markup stays in comments.
+The homepage links to projects/index.html, a searchable collection of 48 case studies. It includes the six featured projects, eleven Android projects and additional browser applications and Python tools. Retired homepage markup lives in the Git history rather than in comments.
 
 The November 25 additions are Car OS Dashboard, ConfigCraft, Local-First DB Engine, Aurora Tactical, GTA RP Workshop Management, Meccanico della Velocità, Harbor Desk, Fleetline, CSV Cleaner, File Inventory and Log Analyzer. Ten existing galleries were refreshed from project-2026. The Python examples were executed and their five tests passed. Other application checks are attributed to the source documentation rather than presented as rerun checks.
 

@@ -166,7 +166,7 @@
         });
 
         window.addEventListener('resize', () => {
-            if (window.innerWidth > 768) closeMenu();
+            if (window.innerWidth > 1180) closeMenu();
         }, { passive: true });
     }
 
